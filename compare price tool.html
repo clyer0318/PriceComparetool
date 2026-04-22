@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Site Shopping Search</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+            margin-top: 50px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            font-weight: 300;
+        }
+
+        .search-section {
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .search-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .buttons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .search-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .search-btn:active {
+            transform: translateY(0);
+        }
+
+        .search-all-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            grid-column: 1 / -1;
+            font-size: 16px;
+            padding: 18px;
+            margin-top: 10px;
+        }
+
+        .search-all-btn:hover {
+            background: linear-gradient(45deg, #ff5252, #e53935);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+        }
+
+        .site-options {
+            margin-bottom: 20px;
+        }
+
+        .site-options h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+        }
+
+        .checkbox-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 8px;
+            transform: scale(1.2);
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                margin-top: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .buttons-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛍️ Multi-Site Shopping Search</h1>
+        
+        <div class="search-section">
+            <input type="text" id="searchTerm" class="search-input" placeholder="Enter product name (e.g., wireless headphones, laptop, coffee maker...)" />
+            
+            <div class="site-options">
+                <h3>Select Shopping Sites:</h3>
+                <div class="checkbox-grid">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="amazon" checked>
+                        <label for="amazon">Amazon</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="ebay" checked>
+                        <label for="ebay">eBay</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="walmart" checked>
+                        <label for="walmart">Walmart</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="bestbuy" checked>
+                        <label for="bestbuy">Best Buy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="target" checked>
+                        <label for="target">Target</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="newegg" checked>
+                        <label for="newegg">Newegg</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="costco" checked>
+                        <label for="costco">Costco</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="homedepot" checked>
+                        <label for="homedepot">Home Depot</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="buttons-container">
+                <button class="search-btn" onclick="searchSite('amazon')">Search Amazon</button>
+                <button class="search-btn" onclick="searchSite('ebay')">Search eBay</button>
+                <button class="search-btn" onclick="searchSite('walmart')">Search Walmart</button>
+                <button class="search-btn" onclick="searchSite('bestbuy')">Search Best Buy</button>
+                <button class="search-btn" onclick="searchSite('target')">Search Target</button>
+                <button class="search-btn" onclick="searchSite('newegg')">Search Newegg</button>
+                <button class="search-btn" onclick="searchSite('costco')">Search Costco</button>
+                <button class="search-btn" onclick="searchSite('homedepot')">Search Home Depot</button>
+                
+                <button class="search-btn search-all-btn" onclick="searchAllSelected()">🚀 Search All Selected Sites</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Enter your search term and click buttons to open multiple shopping sites instantly!</p>
+    </div>
+
+    <script>
+        const searchUrls = {
+            amazon: 'https://www.amazon.com/s?k=',
+            ebay: 'https://www.ebay.com/sch/i.html?_nkw=',
+            walmart: 'https://www.walmart.com/search?q=',
+            bestbuy: 'https://www.bestbuy.com/site/searchpage.jsp?st=',
+            target: 'https://www.target.com/s?searchTerm=',
+            newegg: 'https://www.newegg.com/p/pl?d=',
+            costco: 'https://www.costco.com/CatalogSearch?keyword=',
+            homedepot: 'https://www.homedepot.com/s/'
+        };
+
+        function getSearchTerm() {
+            const term = document.getElementById('searchTerm').value.trim();
+            if (!term) {
+                alert('Please enter a search term!');
+                return null;
+            }
+            return encodeURIComponent(term);
+        }
+
+        function searchSite(site) {
+            const searchTerm = getSearchTerm();
+            if (!searchTerm) return;
+            
+            const url = searchUrls[site] + searchTerm;
+            window.open(url, '_blank');
+        }
+
+        function searchAllSelected() {
+            const searchTerm = getSearchTerm();
+            if (!searchTerm) return;
+
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            if (checkboxes.length === 0) {
+                alert('Please select at least one shopping site!');
+                return;
+            }
+
+            let openedTabs = 0;
+            checkboxes.forEach((checkbox, index) => {
+                const site = checkbox.id;
+                if (searchUrls[site]) {
+                    setTimeout(() => {
+                        const url = searchUrls[site] + searchTerm;
+                        window.open(url, '_blank');
+                    }, index * 200); // Stagger tab opening to avoid browser blocking
+                    openedTabs++;
+                }
+            });
+
+            if (openedTabs > 0) {
+                alert(`Opening ${openedTabs} tabs with your search results!`);
+            }
+        }
+
+        // Allow Enter key to search all selected
+        document.getElementById('searchTerm').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchAllSelected();
+            }
+        });
+
+        // Auto-focus search input
+        document.getElementById('searchTerm').focus();
+    </script>
+</body>
+</html>
